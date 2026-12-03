@@ -1,0 +1,38 @@
+{
+ "features": [
+  "mileage_1e5",
+  "i_taper",
+  "log_gap_km",
+  "age_days",
+  "cell_max_dev",
+  "dvdt_mv_s",
+  "log_i_max",
+  "i_std_rel",
+  "log_i_mean",
+  "log_dq_proxy",
+  "t_min"
+ ],
+ "q_conformal": 1.803421974182129,
+ "alpha": 0.1,
+ "cell_scale": 5.189077377319336,
+ "args": {
+  "data": "C:\\Users\\admin\\Desktop\\DR2\\16 Contributions\\Contr05\\real-dataset\\dataset_300_combined_with_missing.parquet",
+  "out": "runs\\m1",
+  "split": "runs/fs/split.json",
+  "features": "",
+  "drop": "",
+  "members": 1,
+  "epochs": 3,
+  "patience": 6,
+  "bs": 8,
+  "chunk": 128,
+  "window": 64,
+  "d": 16,
+  "lr": 0.002,
+  "w_rec": 0.3,
+  "w_gate": 0.001,
+  "alpha": 0.1,
+  "seed": 0,
+  "cpu": false
+ }
+}

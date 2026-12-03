@@ -1,0 +1,27 @@
+[member 1/1]
+  ep  1/25  train loss -1.456  val MAE 4.288 pts
+  ep  2/25  train loss -2.363  val MAE 4.089 pts
+  ep  3/25  train loss -2.444  val MAE 3.875 pts
+  ep  4/25  train loss -2.467  val MAE 3.740 pts
+  ep  5/25  train loss -2.484  val MAE 3.887 pts
+  ep  6/25  train loss -2.503  val MAE 3.658 pts
+  ep  7/25  train loss -2.521  val MAE 3.573 pts
+  ep  8/25  train loss -2.534  val MAE 3.567 pts
+  ep  9/25  train loss -2.539  val MAE 3.541 pts
+  ep 10/25  train loss -2.554  val MAE 3.488 pts
+  ep 11/25  train loss -2.569  val MAE 3.500 pts
+  ep 12/25  train loss -2.572  val MAE 3.497 pts
+  ep 13/25  train loss -2.590  val MAE 3.563 pts
+  ep 14/25  train loss -2.596  val MAE 3.455 pts
+  ep 15/25  train loss -2.605  val MAE 3.495 pts
+  ep 16/25  train loss -2.613  val MAE 3.516 pts
+  ep 17/25  train loss -2.617  val MAE 3.450 pts
+  ep 18/25  train loss -2.621  val MAE 3.453 pts
+  ep 19/25  train loss -2.627  val MAE 3.504 pts
+  ep 20/25  train loss -2.628  val MAE 3.417 pts
+  ep 21/25  train loss -2.633  val MAE 3.412 pts
+  ep 22/25  train loss -2.634  val MAE 3.436 pts
+  ep 23/25  train loss -2.638  val MAE 3.429 pts
+  ep 24/25  train loss -2.639  val MAE 3.431 pts
+  ep 25/25  train loss -2.639  val MAE 3.429 pts
+  best val MAE 3.412 pts  (160s elapsed)
