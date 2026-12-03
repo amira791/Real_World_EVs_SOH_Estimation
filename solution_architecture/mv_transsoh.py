@@ -9,21 +9,32 @@ import math
 # ------------------------------------------------------------
 # 1. Data Preprocessing Helper
 # ------------------------------------------------------------
+# ------------------------------------------------------------
+# 1. Data Preprocessing Helper
+# ------------------------------------------------------------
 def preprocess_window(curr_seq, temp_seq, duration):
     """
     curr_seq: (50,) numpy array of current in Amps
     temp_seq: (50,) numpy array of temperature in Celsius
     duration: scalar seconds
+    Returns: (5, 50) tensor [Current, Temp, Norm_Q, V_shape, Mask]
     """
     # Ensure inputs are float32
     curr_seq = torch.tensor(curr_seq, dtype=torch.float32)
     temp_seq = torch.tensor(temp_seq, dtype=torch.float32)
+    duration = float(duration)
     
     # 1. Cumulative Charge (Safe: Normalized to 0-1 shape)
-    # We use simple cumulative sum and normalize by the last value
-    # (In production, use trapezoidal integration with time deltas)
-    q_cum = torch.cumsum(torch.abs(curr_seq), dim=0)
-    q_cum_norm = q_cum / (q_cum[-1] + 1e-8)
+    # Build proper time axis for the 50 points
+    t_seq = torch.linspace(0, duration, 50)
+    
+    # Trapezoidal integration (physically correct)
+    q_cum = torch.zeros_like(curr_seq)
+    for i in range(1, 50):
+        area = (torch.abs(curr_seq[i]) + torch.abs(curr_seq[i-1])) / 2.0 * (t_seq[i] - t_seq[i-1])
+        q_cum[i] = q_cum[i-1] + area
+    
+    q_norm = q_cum / (q_cum[-1] + 1e-8) if q_cum[-1] > 0 else torch.zeros(50)
     
     # 2. Voltage Shape (0 to 1 grid)
     v_shape = torch.linspace(0, 1, 50)
@@ -32,7 +43,7 @@ def preprocess_window(curr_seq, temp_seq, duration):
     mask = torch.ones(50)
     
     # Stack into (5, 50) -> [Current, Temp, Norm Q, V_shape, Mask]
-    v_axis_curves = torch.stack([curr_seq, temp_seq, q_cum_norm, v_shape, mask], dim=0)
+    v_axis_curves = torch.stack([curr_seq, temp_seq, q_norm, v_shape, mask], dim=0)
     
     return v_axis_curves
 
