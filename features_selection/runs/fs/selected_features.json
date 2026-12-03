@@ -1,0 +1,92 @@
+{
+ "selected": [
+  "mileage_1e5",
+  "i_taper",
+  "log_gap_km",
+  "age_days",
+  "cell_max_dev",
+  "dvdt_mv_s",
+  "log_i_max",
+  "i_std_rel",
+  "log_i_mean",
+  "log_dq_proxy",
+  "t_min"
+ ],
+ "k": 11,
+ "cv_mae_selected": 3.6895213343140463,
+ "cv_mae_all": 3.6566217055882206,
+ "groups": {
+  "dq_proxy": [
+   "log_dq_proxy"
+  ],
+  "electrical": [
+   "log_i_mean",
+   "log_i_max",
+   "i_peak_ratio",
+   "log_dur"
+  ],
+  "curve": [
+   "i_taper",
+   "i_std_rel",
+   "v_first",
+   "v_last",
+   "dvdt_mv_s",
+   "n_pts"
+  ],
+  "thermal": [
+   "t_max",
+   "t_min",
+   "t_spread",
+   "t_seq_mean",
+   "t_rise"
+  ],
+  "cells": [
+   "cell_spread",
+   "cell_std",
+   "cell_p95_p5",
+   "cell_max_dev",
+   "cell_min_dev",
+   "n_cells"
+  ],
+  "time_usage": [
+   "age_days",
+   "mileage_1e5",
+   "log_gap_days",
+   "log_gap_km"
+  ]
+ },
+ "forbidden": [
+  "soc_in",
+  "soc_out",
+  "dSOC",
+  "dQ_Ah",
+  "capacity_Ah",
+  "SOH_pct",
+  "vin",
+  "episode"
+ ],
+ "dropped_redundant": {
+  "log_dur": "dvdt_mv_s",
+  "i_peak_ratio": "i_std_rel",
+  "t_seq_mean": "t_min",
+  "t_max": "t_min",
+  "cell_std": "cell_p95_p5"
+ },
+ "settings": {
+  "data": "C:\\Users\\admin\\Desktop\\DR2\\16 Contributions\\Contr05\\real-dataset\\dataset_300_combined_with_missing.parquet",
+  "out": "runs/fs",
+  "seed": 0,
+  "test_frac": 0.15,
+  "folds": 5,
+  "max_rows": 60000,
+  "iters": 150,
+  "repeats": 3,
+  "corr_thr": 0.95,
+  "tol": 0.03,
+  "top_pairs": 8,
+  "no_dq_proxy": false,
+  "no_drop_col": false,
+  "no_leak_check": false,
+  "fast": false
+ }
+}
